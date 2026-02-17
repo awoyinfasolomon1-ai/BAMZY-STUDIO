@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BAMZY STUDIO | PORTAL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-pink: #ff00ff;
+            --neon-blue: #00d2ff;
+            --neon-yellow: #fefe33;
+            --danger: #ff3e3e;
+        }
+
+        /* Lock Screen */
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body, html { 
+            margin: 0; padding: 0; 
+            width: 100vw; height: 100vh; 
+            overflow: hidden; 
+            background: #000;
+            font-family: 'Rajdhani', sans-serif;
+            color: white;
+        }
+
+        /* 1. ULTRA-FAST SPLASH (1.2s) */
+        #splash {
+            position: fixed; inset: 0;
+            background: #000;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 100;
+            transition: opacity 0.5s ease;
+        }
+
+        .logo-ring {
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-blue), var(--neon-yellow));
+            display: flex; justify-content: center; align-items: center;
+            animation: fast-pulse 0.6s infinite alternate;
+        }
+
+        .logo-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: white; }
+
+        @keyframes fast-pulse { from { transform: scale(0.95); opacity: 0.8; } to { transform: scale(1.05); opacity: 1; } }
+
+        /* 2. ENFORCED RULES (Fit Screen) */
+        #onboarding, #main-hub {
+            display: none; height: 100vh; width: 100vw;
+            flex-direction: column; justify-content: center; align-items: center;
+            padding: 15px; text-align: center;
+        }
+
+        .card {
+            width: 100%; max-width: 420px;
+            background: rgba(15, 15, 15, 0.98);
+            border: 2px solid var(--neon-blue);
+            padding: 25px; border-radius: 25px;
+            display: none;
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.2);
+        }
+
+        .card.active { display: block; animation: quickPop 0.3s ease-out; }
+
+        h2 { font-family: 'Orbitron', sans-serif; color: var(--neon-yellow); font-size: 1.3rem; margin: 0 0 15px 0; letter-spacing: 2px; }
+        
+        .rules-box { text-align: left; font-size: 0.85rem; margin-bottom: 20px; line-height: 1.4; }
+        .rules-box p { margin: 8px 0; padding-left: 10px; border-left: 2px solid var(--neon-pink); }
+        .rules-box strong { color: var(--neon-blue); font-size: 0.9rem; }
+
+        /* 3. FINAL HUB (Direct WhatsApp Redirects) */
+        .grid {
+            display: grid; grid-template-columns: 1fr; gap: 12px;
+            width: 100%; max-width: 380px;
+        }
+
+        .channel-btn {
+            padding: 18px; border-radius: 15px;
+            background: #111; border: 1px solid #333;
+            text-decoration: none; color: white;
+            transition: 0.2s;
+        }
+
+        .channel-btn:active { transform: scale(0.96); background: #1a1a1a; }
+        
+        .admin-link { border-left: 8px solid var(--neon-pink); }
+        .chat-link { border-left: 8px solid var(--neon-blue); }
+
+        .btn-confirm {
+            background: linear-gradient(90deg, var(--neon-yellow), #ffd700);
+            color: #000; padding: 14px 40px; border-radius: 12px;
+            font-weight: 900; border: none; cursor: pointer;
+            text-transform: uppercase; font-family: 'Orbitron'; font-size: 0.9rem;
+        }
+
+        @keyframes quickPop { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <div id="splash">
+        <div class="logo-ring">
+            <img src="J.png" alt="BAMZY">
+        </div>
+    </div>
+
+    <div id="onboarding">
+        <div class="card active" id="s1">
+            <h2>BAMZY STATUTES</h2>
+            <div class="rules-box">
+                <p>• <strong>PRIVACY:</strong> No direct messaging (DM) to other members. All chat stays public.</p>
+                <p>• <strong>CONTENT:</strong> No political, religious, or adult content. <strong>BAMZY</strong> is a design-only space.</p>
+                <p>• <strong>RESPECT:</strong> Zero tolerance for hate speech or bullying. Permanent ban on first strike.</p>
+            </div>
+            <button class="btn-confirm" onclick="next(1,2)">Next Step</button>
+        </div>
+
+        <div class="card" id="s2">
+            <h2>OPERATIONS</h2>
+            <div class="rules-box">
+                <p>• <strong>ASSIGNMENTS:</strong> Submit only in the Creative Hub. Use the #Task hashtag.</p>
+                <p>• <strong>SPAM:</strong> No "Good Morning" images or link forwarding. Technical questions only.</p>
+                <p>• <strong>OWNERSHIP:</strong> Techniques shared are <strong>BAMZY</strong> property. Do not leak to external groups.</p>
+            </div>
+            <button class="btn-confirm" onclick="finish()">Accept & Enter</button>
+        </div>
+    </div>
+
+    <div id="main-hub">
+        <h1 style="font-family: 'Orbitron'; font-size: 2.8rem; margin: 0; color: var(--neon-pink); text-shadow: 0 0 15px var(--neon-pink);">BAMZY</h1>
+        <p style="letter-spacing: 6px; font-size: 0.75rem; margin-bottom: 40px; color: var(--neon-blue);">OFFICIAL STUDIO HUB</p>
+
+        <div class="grid">
+            <a href="https://chat.whatsapp.com/K2k0jDGhdiK0EWrKdocrDd" class="channel-btn admin-link">
+                <h3 style="margin:0; color:var(--neon-pink); font-family:'Orbitron'; font-size:1.1rem;">BAMZY COMMAND</h3>
+                <p style="font-size: 0.8rem; margin: 5px 0 0; opacity:0.7;">Admin Learning & Tutorials Only</p>
+            </a>
+
+            <a href="https://chat.whatsapp.com/F0C2weggq5y21esvDNH7y3" class="channel-btn chat-link">
+                <h3 style="margin:0; color:var(--neon-blue); font-family:'Orbitron'; font-size:1.1rem;">CREATIVE HUB</h3>
+                <p style="font-size: 0.8rem; margin: 5px 0 0; opacity:0.7;">Chat Room & Assignment Submission</p>
+            </a>
+        </div>
+
+        <p style="margin-top: 40px; font-size: 0.7rem; color: var(--danger); font-weight: bold; text-transform: uppercase;">Violating rules results in immediate removal.</p>
+        <p style="position: absolute; bottom: 15px; font-size: 0.6rem; opacity: 0.3;">© 2026 BAMZY DESIGN STUDIO</p>
+    </div>
+
+    <script>
+        // Lightning Splash (1.2 seconds)
+        setTimeout(() => {
+            const s = document.getElementById('splash');
+            s.style.opacity = '0';
+            setTimeout(() => {
+                s.style.display = 'none';
+                document.getElementById('onboarding').style.display = 'flex';
+            }, 500);
+        }, 1200);
+
+        function next(c, n) {
+            document.getElementById('s'+c).classList.remove('active');
+            document.getElementById('s'+n).classList.add('active');
+        }
+
+        function finish() {
+            document.getElementById('onboarding').style.display = 'none';
+            document.getElementById('main-hub').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
